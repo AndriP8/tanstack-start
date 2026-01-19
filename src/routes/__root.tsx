@@ -8,6 +8,7 @@ import {
 	Scripts,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import Providers from "../lib/providers";
 
 export const Route = createRootRoute({
 	head: () => ({
@@ -25,6 +26,8 @@ export const Route = createRootRoute({
 		],
 	}),
 	component: RootComponent,
+	errorComponent: () => <div>Something went wrong</div>,
+	notFoundComponent: () => <div>Not found</div>,
 });
 
 function RootComponent() {
@@ -42,7 +45,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 				<HeadContent />
 			</head>
 			<body>
-				{children}
+				<Providers>{children}</Providers>
 				<Scripts />
 			</body>
 		</html>
