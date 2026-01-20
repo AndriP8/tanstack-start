@@ -14,6 +14,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PostsIndexRouteImport } from './routes/posts/index'
 import { Route as RestSplatRouteImport } from './routes/rest/$'
 import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
+import { Route as ApiTodosIndexRouteImport } from './routes/api/todos/index'
+import { Route as ApiTodosIdRouteImport } from './routes/api/todos/$id'
 
 const PostsRoute = PostsRouteImport.update({
   id: '/posts',
@@ -40,6 +42,16 @@ const PostsPostIdRoute = PostsPostIdRouteImport.update({
   path: '/$postId',
   getParentRoute: () => PostsRoute,
 } as any)
+const ApiTodosIndexRoute = ApiTodosIndexRouteImport.update({
+  id: '/api/todos/',
+  path: '/api/todos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTodosIdRoute = ApiTodosIdRouteImport.update({
+  id: '/api/todos/$id',
+  path: '/api/todos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,12 +59,16 @@ export interface FileRoutesByFullPath {
   '/posts/$postId': typeof PostsPostIdRoute
   '/rest/$': typeof RestSplatRoute
   '/posts/': typeof PostsIndexRoute
+  '/api/todos/$id': typeof ApiTodosIdRoute
+  '/api/todos': typeof ApiTodosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/rest/$': typeof RestSplatRoute
   '/posts': typeof PostsIndexRoute
+  '/api/todos/$id': typeof ApiTodosIdRoute
+  '/api/todos': typeof ApiTodosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,19 +77,44 @@ export interface FileRoutesById {
   '/posts/$postId': typeof PostsPostIdRoute
   '/rest/$': typeof RestSplatRoute
   '/posts/': typeof PostsIndexRoute
+  '/api/todos/$id': typeof ApiTodosIdRoute
+  '/api/todos/': typeof ApiTodosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/posts' | '/posts/$postId' | '/rest/$' | '/posts/'
+  fullPaths:
+    | '/'
+    | '/posts'
+    | '/posts/$postId'
+    | '/rest/$'
+    | '/posts/'
+    | '/api/todos/$id'
+    | '/api/todos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/posts/$postId' | '/rest/$' | '/posts'
-  id: '__root__' | '/' | '/posts' | '/posts/$postId' | '/rest/$' | '/posts/'
+  to:
+    | '/'
+    | '/posts/$postId'
+    | '/rest/$'
+    | '/posts'
+    | '/api/todos/$id'
+    | '/api/todos'
+  id:
+    | '__root__'
+    | '/'
+    | '/posts'
+    | '/posts/$postId'
+    | '/rest/$'
+    | '/posts/'
+    | '/api/todos/$id'
+    | '/api/todos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PostsRoute: typeof PostsRouteWithChildren
   RestSplatRoute: typeof RestSplatRoute
+  ApiTodosIdRoute: typeof ApiTodosIdRoute
+  ApiTodosIndexRoute: typeof ApiTodosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -113,6 +154,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostsPostIdRouteImport
       parentRoute: typeof PostsRoute
     }
+    '/api/todos/': {
+      id: '/api/todos/'
+      path: '/api/todos'
+      fullPath: '/api/todos'
+      preLoaderRoute: typeof ApiTodosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/todos/$id': {
+      id: '/api/todos/$id'
+      path: '/api/todos/$id'
+      fullPath: '/api/todos/$id'
+      preLoaderRoute: typeof ApiTodosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -132,6 +187,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PostsRoute: PostsRouteWithChildren,
   RestSplatRoute: RestSplatRoute,
+  ApiTodosIdRoute: ApiTodosIdRoute,
+  ApiTodosIndexRoute: ApiTodosIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
