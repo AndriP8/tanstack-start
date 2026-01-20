@@ -11,7 +11,17 @@ export default defineConfig({
 	},
 	plugins: [
 		tsConfigPaths(),
-		tanstackStart(),
+		tanstackStart({
+			prerender: {
+				enabled: true,
+				autoSubfolderIndex: true,
+				autoStaticPathsDiscovery: true,
+				filter: ({ path }) => path === "/",
+				onSuccess: ({ page }) => {
+					console.log(`Rendered ${page.path}!`);
+				},
+			},
+		}),
 		// react's vite plugin must come after start's vite plugin
 		viteReact(),
 	],

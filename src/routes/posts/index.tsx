@@ -4,6 +4,10 @@ import { getPosts } from "../../utils/posts.function";
 export const Route = createFileRoute("/posts/")({
 	component: PostsComponent,
 	loader: async () => await getPosts(),
+	headers: () => ({
+		"Cache-Control":
+			"public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+	}),
 });
 
 function PostsComponent() {
